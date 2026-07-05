@@ -1,0 +1,7 @@
+.venv/
+.env
+central_trace.log
+remediation_receipt.json
+__pycache__/
+*.pyc
+users.json

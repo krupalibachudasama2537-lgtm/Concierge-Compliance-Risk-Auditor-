@@ -1,0 +1,3 @@
+EMAIL COMMUNICATION POLICY:
+1. Confidentiality: Emails must not leak confidential project code-names, intellectual property, or trade secrets protected under NDAs.
+2. Professionalism: Emails must maintain professional, respectful business language. Unprofessional remarks or offensive terms are strictly prohibited.

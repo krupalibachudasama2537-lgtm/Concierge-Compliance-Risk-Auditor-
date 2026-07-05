@@ -1,0 +1,4 @@
+EXPENSE REIMBURSEMENT POLICY:
+1. Limit: Individual expense claims must not exceed $500. Expenses above $500 require executive VP approval.
+2. Justification: Every expense claim must specify a clear business justification or purpose.
+3. Category: Expenses must belong to approved categories: Travel, Meals, Software, or Office Supplies.

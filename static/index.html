@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Concierge & Risk Auditor Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login / Sign Up Overlay -->
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-card glass">
+            <div class="auth-logo">🛡️</div>
+            <h2 class="auth-title">Compliance Portal</h2>
+            <p class="auth-subtitle">Verify identity to access auditor agent dashboard</p>
+            
+            <div class="auth-tabs">
+                <button id="tabLogin" class="auth-tab active">Sign In</button>
+                <button id="tabSignup" class="auth-tab">Create Account</button>
+            </div>
+            
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="authUsername">Username</label>
+                    <input type="text" id="authUsername" placeholder="Enter username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+                <div id="authError" class="auth-error hidden"></div>
+                <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-block">
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🛡️</div>
+                <div class="title-group">
+                    <h1>Concierge</h1>
+                    <span class="subtitle">Compliance & Risk Auditor</span>
+                </div>
+            </div>
+            
+            <div class="section-title">Upload Document</div>
+            <div class="upload-container">
+                <label for="fileUploadInput" class="btn btn-upload">
+                    <span>📤</span> Upload TXT File
+                </label>
+                <input type="file" id="fileUploadInput" accept=".txt" style="display: none;">
+                <div id="uploadStatus" class="upload-status hidden"></div>
+            </div>
+
+            <div class="section-title">Documents to Audit</div>
+            <div class="doc-list" id="docList">
+                <div class="loading-spinner-small">Loading documents...</div>
+            </div>
+            
+            <div class="section-title">Document Preview</div>
+            <div class="doc-preview" id="docPreview">
+                <p class="empty-state">Select a document from the list above to view its contents.</p>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-info">
+                    <h2>Compliance Dashboard</h2>
+                    <p id="activeDocLabel">No document selected</p>
+                </div>
+                <div class="header-actions">
+                    <button id="runAuditBtn" class="btn btn-primary" disabled>
+                        <span class="icon">⚡</span> Run Compliance Audit
+                    </button>
+                    <div class="user-profile-badge">
+                        <span class="user-icon">👤</span>
+                        <span id="userBadgeName">Guest</span>
+                        <button id="signOutBtn" class="btn-logout" title="Sign Out">🚪</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Left Pane: Live Trace & Audit Log -->
+                <div class="panel trace-panel">
+                    <div class="panel-header">
+                        <h3>Live Agent Activity Trace</h3>
+                        <span class="status-indicator" id="traceStatus">Idle</span>
+                    </div>
+                    <div class="panel-body trace-body" id="traceLog">
+                        <div class="empty-state">
+                            <span class="giant-icon">🔍</span>
+                            <p>Select a document and start the audit to monitor the agent execution trace in real-time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Pane: Report and Results -->
+                <div class="panel results-panel">
+                    <div class="panel-header">
+                        <h3>Audit Results</h3>
+                    </div>
+                    <div class="panel-body results-body" id="resultsBody">
+                        <div class="empty-state">
+                            <span class="giant-icon">📊</span>
+                            <p>Audit results and checklists will appear here after the workflow runs.</p>
+                        </div>
+                    </div>
+
+                    <!-- Human-in-the-Loop Action Panel (Hidden by default) -->
+                    <div id="hitlPanel" class="hitl-panel hidden">
+                        <div class="hitl-header">
+                            <span class="pulse-icon">⚠️</span>
+                            <h4>Human Approval Required</h4>
+                        </div>
+                        <p class="hitl-description">
+                            The agents have identified compliance failures and proposed the following remediation actions:
+                        </p>
+                        <div class="hitl-remediations" id="hitlRemediationsList">
+                            <!-- Populated dynamically -->
+                        </div>
+                        <div class="hitl-actions">
+                            <button id="approveBtn" class="btn btn-approve">
+                                ✅ Approve & Apply
+                            </button>
+                            <button id="rejectBtn" class="btn btn-reject">
+                                ❌ Reject
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remediation Receipt Panel -->
+                    <div id="receiptPanel" class="receipt-panel hidden">
+                        <div class="receipt-header">
+                            <span class="receipt-icon">🧾</span>
+                            <h4>Remediation Receipt</h4>
+                        </div>
+                        <div class="receipt-body" id="receiptContent">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script references -->
+    <script src="app.js"></script>
+</body>
+</html>

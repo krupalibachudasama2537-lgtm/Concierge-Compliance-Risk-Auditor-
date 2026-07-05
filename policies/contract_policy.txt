@@ -1,0 +1,5 @@
+CONTRACT COMPLIANCE POLICY:
+1. Identification: Every contract must clearly identify the contracting parties.
+2. Governing Law: Every contract must specify the governing law and jurisdiction.
+3. Confidentiality: Every contract must contain a Mutual Non-Disclosure Agreement (NDA) or confidentiality clause.
+4. Effective Date: Every contract must explicitly state its effective date.

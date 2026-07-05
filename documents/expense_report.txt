@@ -1,0 +1,7 @@
+EXPENSE REPORT
+Date: 2026-06-20
+Employee: John Doe
+Amount: $650
+Description: Client dinner at five-star steakhouse.
+Category: Meals
+Business Justification: Met with prospective client from Wayne Enterprises to pitch service.

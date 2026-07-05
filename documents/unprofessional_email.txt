@@ -1,0 +1,7 @@
+From: john.doe@acme.com
+To: team@acme.com
+Subject: Release schedule
+Hey, just a heads-up that project X (NDA code-name: Project Antigravity) is launching next Tuesday. 
+Don't tell the public yet, it's super secret. 
+Also, some team members are being total idiots about the release schedule.
+We need to get our act together.
